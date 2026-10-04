@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICRAT 2.0 | المنصة الهندسية لتقييم المخاطر والمطالبات الإنشائية في العراق</title>
+    <meta name="description" content="Iraqi Construction Risk Assessment & Decision Support Platform (ICRAT 2.0) - نظام متكامل لمحاكاة مونت كارلو، وتنسيق BIM ISO 31000، ومطالبات التمديد EOT">
+    <meta name="author" content="Dr Ahmed Louay Ahmed">
+    <link rel="icon" href="https://img.icons8.com/isometric/512/crane.png" type="image/png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #1E3A8A;
+            --primary-dark: #0B132B;
+            --accent: #2563EB;
+            --accent-neon: #38BDF8;
+            --accent-orange: #F59E0B;
+            --bg-dark: #060A14;
+            --bg-card: #0E1626;
+            --bg-card-hover: #131E35;
+            --text-main: #FFFFFF;
+            --text-sub: #E2E8F0;
+            --text-muted: #94A3B8;
+            --border-color: #1E293B;
+            --border-highlight: #334155;
+            --radius-lg: 16px;
+            --radius-md: 10px;
+            --radius-sm: 6px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 🌟 Header & Navbar */
+        header {
+            background: rgba(11, 19, 43, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 12px 24px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .logo-area i {
+            font-size: 2rem;
+            color: var(--accent-neon);
+        }
+
+        .logo-text h1 {
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #FFFFFF;
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 800;
+            border: 1px solid var(--accent-neon);
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            border-radius: var(--radius-md);
+            font-weight: 800;
+            font-size: 0.88rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);
+            color: #FFFFFF;
+            border: 1.5px solid var(--accent-neon);
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-sub);
+            border: 1.5px solid var(--border-highlight);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card-hover);
+            color: var(--accent-neon);
+            border-color: var(--accent-neon);
+            transform: translateY(-2px);
+        }
+
+        /* 🚀 Hero Banner */
+        .hero-section {
+            background: radial-gradient(circle at 50% 20%, rgba(30, 58, 138, 0.35) 0%, rgba(6, 10, 20, 0.95) 75%);
+            padding: 35px 20px 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .compliance-tags {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .tag {
+            background: rgba(14, 22, 38, 0.85);
+            border: 1px solid var(--border-highlight);
+            color: var(--accent-neon);
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero-title {
+            font-size: 2.1rem;
+            font-weight: 900;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #FFFFFF 30%, #93C5FD 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.3;
+        }
+
+        .hero-desc {
+            font-size: 0.98rem;
+            color: var(--text-sub);
+            max-width: 860px;
+            margin: 0 auto 22px auto;
+            font-weight: 600;
+            line-height: 1.7;
+        }
+
+        /* 📱 Interactive Live App Container */
+        .app-section {
+            max-width: 1400px;
+            margin: 25px auto 40px auto;
+            padding: 0 20px;
+        }
+
+        .app-window-header {
+            background: #0B132B;
+            border: 2px solid var(--border-highlight);
+            border-bottom: none;
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            padding: 10px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .window-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dot-red { background-color: #EF4444; }
+        .dot-yellow { background-color: #F59E0B; }
+        .dot-green { background-color: #10B981; }
+
+        .app-url-bar {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 4px 14px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--accent-neon);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            direction: ltr;
+        }
+
+        .app-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .app-action-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-highlight);
+            color: var(--text-sub);
+            padding: 4px 10px;
+            border-radius: var(--radius-sm);
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .app-action-btn:hover {
+            background: var(--accent);
+            color: #FFFFFF;
+        }
+
+        .app-frame-container {
+            border: 2px solid var(--border-highlight);
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            overflow: hidden;
+            background: #060A14;
+            height: 850px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+        }
+
+        .app-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* 🌟 Features Grid */
+        .features-section {
+            max-width: 1400px;
+            margin: 0 auto 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            font-size: 0.90rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.25);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--accent-neon);
+            margin-bottom: 14px;
+            display: inline-block;
+        }
+
+        .feature-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+
+        .feature-desc {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            line-height: 1.65;
+            font-weight: 600;
+        }
+
+        /* 📋 Quick Credentials Table */
+        .credentials-card {
+            background: linear-gradient(135deg, #0E1626 0%, #131E35 100%);
+            border: 2px solid var(--accent);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin: 30px 0;
+        }
+
+        .cred-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 14px;
+            font-size: 0.85rem;
+        }
+
+        .cred-table th, .cred-table td {
+            padding: 10px 14px;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cred-table th {
+            background: var(--primary);
+            color: #FFFFFF;
+            font-weight: 800;
+        }
+
+        .cred-table tr:hover {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .code-tag {
+            font-family: 'JetBrains Mono', monospace;
+            background: #1E293B;
+            color: var(--accent-neon);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        /* 🏛️ Footer */
+        footer {
+            background: #0B132B;
+            border-top: 2px solid var(--border-color);
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+
+        .footer-author {
+            color: var(--accent-neon);
+            font-weight: 800;
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-neon);
+        }
+
+        .footer-copy {
+            margin-top: 20px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 1.6rem; }
+            .app-frame-container { height: 600px; }
+            .nav-container { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🌟 Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo-area">
+                <i class="fa-solid fa-helmet-safety"></i>
+                <div class="logo-text">
+                    <h1>ICRAT 2.0 <span class="logo-badge">PRO</span></h1>
+                    <p>منصة تقييم وإدارة المخاطر الإنشائية في العراق</p>
+                </div>
+            </a>
+            <div class="nav-actions">
+                <a href="https://icrat-iraq.streamlit.app" target="_blank" class="btn btn-primary">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> فتح المنصة بنافذة كاملة
+                </a>
+                <a href="https://github.com/DrAhmedLouay/ICRAT" target="_blank" class="btn btn-secondary">
+                    <i class="fa-brands fa-github"></i> المستودع (GitHub)
+                </a>
+                <a href="https://codespaces.new/DrAhmedLouay/ICRAT" target="_blank" class="btn btn-secondary">
+                    <i class="fa-solid fa-code"></i> Codespaces
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 🚀 Hero Banner -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <div class="compliance-tags">
+                <span class="tag"><i class="fa-solid fa-shield-halved"></i> معيار ISO 31000:2018</span>
+                <span class="tag"><i class="fa-solid fa-cube"></i> نمذجة البناء ISO 19650</span>
+                <span class="tag"><i class="fa-solid fa-scale-balanced"></i> الشروط العامة للمقاولات وفيديك FIDIC</span>
+                <span class="tag"><i class="fa-solid fa-brain"></i> محاكاة مونت كارلو QSRA/QCRA</span>
+            </div>
+            <h2 class="hero-title">المنصة الهندسية المتكاملة لتقييم المخاطر وتنسيق الـ BIM ومطالبات التمديد (EOT)</h2>
+            <p class="hero-desc">
+                نظام تحليلي وهندسي متكامل صُمم خصيصاً لخدمة المهندسين ومديري المشاريع والمكاتب الاستشارية والجهات الحكومية في العراق للتنبؤ بالتلكؤ، إدارة تعارضات النماذج الهندسية، وحساب التمديدات التعاقدية وفق أعلى المعايير الدولية.
+            </p>
+        </div>
+    </section>
+
+    <!-- 📱 Embedded Interactive Web App -->
+    <section class="app-section">
+        <div class="app-window-header">
+            <div class="window-controls">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+                <span style="font-weight: 800; font-size: 0.85rem; margin-right: 8px; color: #FFFFFF;">🏗️ واجهة التشغيل الحية التفاعلية</span>
+            </div>
+            <div class="app-url-bar">
+                <i class="fa-solid fa-lock" style="color:#10B981;"></i> https://icrat-iraq.streamlit.app
+            </div>
+            <div class="app-actions">
+                <button class="app-action-btn" onclick="document.getElementById('icrat-iframe').src += ''">
+                    <i class="fa-solid fa-rotate-right"></i> إعادة تحميل
+                </button>
+                <button class="app-action-btn" onclick="toggleFullScreen()">
+                    <i class="fa-solid fa-expand"></i> ملء الشاشة
+                </button>
+                <a href="https://icrat-iraq.streamlit.app" target="_blank" class="app-action-btn" style="text-decoration:none;">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> رابط خارجي
+                </a>
+            </div>
+        </div>
+        <div class="app-frame-container" id="app-container">
+            <iframe id="icrat-iframe" class="app-frame" src="https://icrat-iraq.streamlit.app/?embed=true" allowfullscreen></iframe>
+        </div>
+
+        <!-- 🔑 Quick Credentials Table -->
+        <div class="credentials-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <div>
+                    <h3 style="color:#FFFFFF; font-size:1.15rem; font-weight:900;"><i class="fa-solid fa-key" style="color:var(--accent-orange);"></i> بيانات الدخول المعتمدة للمنصة:</h3>
+                    <p style="color:var(--text-muted); font-size:0.82rem; margin-top:2px;">استخدم أي من الحسابات التالية لتسجيل الدخول واختبار الصلاحيات الهندسية المخصصة:</p>
+                </div>
+                <span class="logo-badge" style="background:#166534; border-color:#22C55E;">🟢 خادم السحابة متصل وجاهز</span>
+            </div>
+
+            <table class="cred-table">
+                <thead>
+                    <tr>
+                        <th>اسم المستخدم (Username)</th>
+                        <th>كلمة المرور (Password)</th>
+                        <th>الدور الهندسي (RBAC Role)</th>
+                        <th>المسؤوليات والصلاحيات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="code-tag">drahmed</span></td>
+                        <td><span class="code-tag">IraqRisk#2026</span></td>
+                        <td><b style="color:var(--accent-neon);">👑 مدير النظام والـ PMO</b></td>
+                        <td>صلاحيات كاملة، اعتماد المطالبات، إدارة المشاريع والمستخدمين</td>
+                    </tr>
+                    <tr>
+                        <td><span class="code-tag">admin</span></td>
+                        <td><span class="code-tag">ICRAT2026@Secure</span></td>
+                        <td><b style="color:var(--accent-neon);">👑 مدير المنصة</b></td>
+                        <td>صلاحيات إدارية عامة ومزامنة مركزية</td>
+                    </tr>
+                    <tr>
+                        <td><span class="code-tag">ruba</span></td>
+                        <td><span class="code-tag">Ruba@2026</span></td>
+                        <td><b style="color:#F59E0B;">🛡️ مدير المخاطر ومحاكاة QSRA</b></td>
+                        <td>تعديل سجل المخاطر الـ 102 وتشغيل مونت كارلو</td>
+                    </tr>
+                    <tr>
+                        <td><span class="code-tag">engineer</span></td>
+                        <td><span class="code-tag">Bim@2026</span></td>
+                        <td><b style="color:#38BDF8;">📐 منسق النمذجة وتعارضات BIM</b></td>
+                        <td>استيراد IFC/Navisworks، إصدار تذاكر BCF، والتنسيق الهندسي</td>
+                    </tr>
+                    <tr>
+                        <td><span class="code-tag">planner</span></td>
+                        <td><span class="code-tag">Plan@2026</span></td>
+                        <td><b style="color:#10B981;">📅 مهندس التخطيط والبريمافيرا</b></td>
+                        <td>استيراد وتحديث جداول P6 وتتبع المسار الحرج</td>
+                    </tr>
+                    <tr>
+                        <td><span class="code-tag">contracts</span></td>
+                        <td><span class="code-tag">Fidic@2026</span></td>
+                        <td><b style="color:#C084FC;">⚖️ مستشار العقود وفيديك</b></td>
+                        <td>إدخال أحداث التأخير ومطالبات التمديد EOT</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- 🌟 Features Showcase -->
+    <section class="features-section">
+        <div class="section-header">
+            <h3 class="section-title">المحركات والمحاور التشغيلية الستة في المنصة</h3>
+            <p class="section-subtitle">منظومة هندسية شاملة تغطي دورة حياة المشروع من التخطيط والتصميم وحتى التسليم وإدارة المطالبات</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="feature-card">
+                <i class="fa-solid fa-chart-line feature-icon"></i>
+                <h4 class="feature-title">1. محاكاة مونت كارلو (QSRA/QCRA)</h4>
+                <p class="feature-desc">محاكاة كمية للوقت والتكلفة حتى 5,000 تكرار مع استخراج منحنيات S-Curves، واحتساب احتياطي الطوارئ المالي والزمني لمستوى ثقة P80.</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fa-solid fa-cube feature-icon"></i>
+                <h4 class="feature-title">2. عارض BIM 3D التفاعلي ونماذج IFC</h4>
+                <p class="feature-desc">عارض WebGL مدمج يقرأ ملفات OpenBIM IFC وتقارير Navisworks XML مباشرة لحساب عمق التداخل (mm) وفحص المسارات الحيوية.</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fa-solid fa-diagram-project feature-icon"></i>
+                <h4 class="feature-title">3. مصفوفة التنسيق ISO 31000</h4>
+                <p class="feature-desc">تصنيف التعارضات بالمجالات الخمسة وفق معيار ISO 31000، مع حساب مؤشر الأولوية الذكي (Ψ) والربط مع شبكة أنشطة Primavera P6.</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fa-solid fa-scale-balanced feature-icon"></i>
+                <h4 class="feature-title">4. مطالبات التمديد الزمني وفيديك (EOT)</h4>
+                <p class="feature-desc">تحليل أحداث التأخير وفق بروتوكول SCL البريطاني، وحساب فترات التمديد المبررة، الغرامات التأخيرية، والمصاريف اليومية غير المباشرة.</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fa-solid fa-cloud-arrow-up feature-icon"></i>
+                <h4 class="feature-title">5. قاعدة البيانات المركزية والعمل التشاركي</h4>
+                <p class="feature-desc">إدارة المشاريع السحابية بنظام تعدد الإصدارات (v1, v2)، وصلاحيات الأدوار الهندسية الستة (RBAC)، وسجل التدقيق المباشر (Audit Trail).</p>
+            </div>
+
+            <div class="feature-card">
+                <i class="fa-solid fa-file-shield feature-icon"></i>
+                <h4 class="feature-title">6. حزم النسخ الاحتياطي المشفرة (.icrat)</h4>
+                <p class="feature-desc">تصدير واسترجاع حزمة المشروع الكاملة محلياً بنقرة واحدة (0ms) للحفاظ على سرية وأمان البيانات دون الحاجة لخوادم خارجية.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🏛️ Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">🏗️ ICRAT 2.0 Platform</div>
+            <div class="footer-author">Designed and Developed by Dr Ahmed Louay Ahmed</div>
+            <p style="font-size:0.85rem; color:var(--text-muted); max-width:800px; margin:0 auto;">
+                Iraqi Construction Risk Assessment & Decision Support Platform • متوافق مع معيار إدارة المخاطر الدولي ISO 31000:2018 والشروط العامة لمقاولات أعمال الهندسة المدنية
+            </p>
+            <div class="footer-links">
+                <a href="https://github.com/DrAhmedLouay/ICRAT"><i class="fa-brands fa-github"></i> المستودع على GitHub</a>
+                <a href="https://icrat-iraq.streamlit.app"><i class="fa-solid fa-globe"></i> منصة التشغيل السحابية</a>
+                <a href="https://drahmedlouay.github.io/arcgis-living-atlas/"><i class="fa-solid fa-map"></i> مشروع ArcGIS Living Atlas</a>
+                <a href="https://github.com/DrAhmedLouay"><i class="fa-solid fa-user"></i> حساب المطور</a>
+            </div>
+            <div class="footer-copy">
+                جميع الحقوق محفوظة © 2026 | Dr Ahmed Louay Ahmed
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleFullScreen() {
+            const container = document.getElementById('app-container');
+            if (!document.fullscreenElement) {
+                container.requestFullscreen().catch(err => {
+                    alert('خطأ في تفعيل ملء الشاشة: ' + err.message);
+                });
+            } else {
+                document.exitFullscreen();
+            }
+        }
+    </script>
+</body>
+</html>
