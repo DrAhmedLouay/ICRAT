@@ -479,8 +479,11 @@
                 </div>
             </a>
             <div class="nav-actions">
-                <a href="https://icrat-iraq.streamlit.app" target="_blank" class="btn btn-primary">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i> فتح المنصة بنافذة كاملة
+                <a href="https://icrat-iraq.streamlit.app/?guest=icrat_research_demo_2026" target="_blank" class="btn btn-primary">
+                    <i class="fa-solid fa-flask"></i> دخول بحثي مباشر (بدون كلمة مرور)
+                </a>
+                <a href="https://icrat-iraq.streamlit.app" target="_blank" class="btn btn-secondary">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> دخول المهندسين المصرح بهم
                 </a>
                 <a href="https://github.com/DrAhmedLouay/ICRAT" target="_blank" class="btn btn-secondary">
                     <i class="fa-brands fa-github"></i> المستودع (GitHub)
@@ -510,6 +513,23 @@
 
     <!-- 📱 Embedded Interactive Web App -->
     <section class="app-section">
+
+        <!-- 🔬 Research Guest Mode Banner -->
+        <div style="background:linear-gradient(135deg,#1a2e05,#166534); border:2px solid #22C55E; border-radius:12px; padding:14px 20px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div>
+                <div style="font-weight:900; color:#DCFCE7; font-size:1rem; margin-bottom:4px;">🔬 وضع العرض البحثي المباشر — Read-Only Research Demo</div>
+                <div style="font-size:0.82rem; color:#BBF7D0;">المنصة مفتوحة بالكامل للاطلاع والتحليل والبحث بدون اسم مستخدم أو كلمة مرور. الصلاحيات: قراءة كاملة لجميع الأدوات والمحركات الـ 12.</div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a href="https://icrat-iraq.streamlit.app/?guest=icrat_research_demo_2026" target="_blank" style="background:#16A34A; color:#FFFFFF; font-weight:800; font-size:0.85rem; padding:8px 16px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                    <i class="fa-solid fa-flask"></i> فتح في نافذة مستقلة
+                </a>
+                <a href="https://icrat-iraq.streamlit.app" target="_blank" style="background:#1E3A8A; color:#FFFFFF; font-weight:800; font-size:0.85rem; padding:8px 16px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                    <i class="fa-solid fa-lock"></i> دخول المهندسين المصرح بهم
+                </a>
+            </div>
+        </div>
+
         <div class="app-window-header">
             <div class="window-controls">
                 <span class="dot dot-red"></span>
@@ -533,7 +553,7 @@
             </div>
         </div>
         <div class="app-frame-container" id="app-container">
-            <iframe id="icrat-iframe" class="app-frame" src="https://icrat-iraq.streamlit.app/?embed=true" allowfullscreen></iframe>
+            <iframe id="icrat-iframe" class="app-frame" src="https://icrat-iraq.streamlit.app/?embed=true&guest=icrat_research_demo_2026" allowfullscreen></iframe>
         </div>
 
         <!-- 🔑 Quick Credentials Table -->
