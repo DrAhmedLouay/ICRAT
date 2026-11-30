@@ -2719,6 +2719,15 @@ def verify_session_token(username: str, token: str) -> bool:
     expected_token = generate_session_token(u_key)
     return hmac.compare_digest(expected_token, str(token).strip())
 
+# 🎯 0. وضع الضيف البحثي (Guest / Demo Mode) — دخول مباشر بدون كلمة مرور عبر ?guest=demo
+_GUEST_TOKEN = "icrat_research_demo_2026"
+if st.query_params.get("guest") == _GUEST_TOKEN and not st.session_state.get("authenticated"):
+    st.session_state["authenticated"] = True
+    st.session_state["logged_user"] = "guest_researcher"
+    st.session_state["user_role"] = "VIEWER"
+    st.session_state["user_fullname"] = "باحث / مراجع خارجي (Guest Researcher)"
+    st.session_state["_guest_mode"] = True
+
 # 🎯 1. استرجاع المصادقة وحالة الجلسة تلقائياً عند عمل Refresh أو إعادة تحميل الصفحة
 if "session" in st.query_params and "user" in st.query_params:
     q_user = str(st.query_params["user"]).strip()
@@ -3194,6 +3203,14 @@ with st.sidebar:
         st.session_state.pop("user_fullname", None)
         st.query_params.clear()
         st.rerun()
+
+    # شريط إشعار وضع الضيف البحثي
+    if st.session_state.get("_guest_mode"):
+        st.markdown("""
+<div style="background:linear-gradient(135deg,#78350F,#92400E); border:2px solid #F59E0B; border-radius:10px; padding:10px 14px; margin-bottom:12px; direction:rtl;">
+    <div style="font-weight:900; color:#FEF3C7; font-size:0.88rem;">🔬 وضع العرض البحثي (Read-Only Demo)</div>
+    <div style="font-size:0.78rem; color:#FDE68A; margin-top:4px;">أنت في وضع الضيف / الباحث الخارجي. لديك صلاحية الاطلاع والقراءة فقط. لا يمكن التعديل أو الحفظ السحابي.</div>
+</div>""", unsafe_allow_html=True)
 
     st.markdown("### ⚙️ لوحة التحكم والإعدادات")
     st.markdown("<div class='en-subtext'>ICRAT 2.0 • Advanced Risk & Claims Engine</div>", unsafe_allow_html=True)
